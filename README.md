@@ -2,6 +2,8 @@
 
 **Hide any picture in a paper snowflake. Fold, cut along the line, open.**
 
+**[Open snipflake](https://ravistakumar.github.io/snipflake/)** on your phone or computer. Nothing to install, no account.
+
 ![Scissors snip along a dashed line on a folded slice of paper. It unfolds into a snowflake made of eight sausage dogs, nose to nose](docs/demo.gif)
 
 Your AI draws a few small silhouettes. snipflake folds them into a real paper snowflake, makes sure that it stays in one piece, and prints the cutting line in the right place. You fold, cut, open it and hold it up to the window.
@@ -10,14 +12,14 @@ Eight sausage dogs. Six cats, one of them guilty. Grandma, who has finally found
 
 ## Make one
 
-1. Open [`snipflake.html`](snipflake.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open snipflake](https://ravistakumar.github.io/snipflake/).
 2. Say what should be in it and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. Press **Snip it**, then **Unfold**.
 4. Print it, fold along the numbered lines, and cut away the gray parts.
 
 You can also cut on the screen: draw across the folded paper with your finger or mouse. Your own snips are printed too. The scissors button starts with a blank sheet.
 
-snipflake itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+The whole app is one file, so you can also keep it: open [`snipflake.html`](snipflake.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. snipflake itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![The page: on the left the three steps, on the right an open paper snowflake over a village at night](docs/page.png)
 
