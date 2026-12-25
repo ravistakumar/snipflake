@@ -1,0 +1,10 @@
+{
+  "name": "Your own snowflake",
+  "line": "Draw across the folded paper to cut it.",
+  "folds": 6,
+  "scene": "sea",
+  "paper": "#fffbe8",
+  "body": {"size": 9.4, "edge": "round"},
+  "lace": "none",
+  "figures": []
+}

@@ -1,0 +1,15 @@
+{
+  "name": "snipflake",
+  "version": "0.1.0",
+  "description": "Hide any picture in a paper snowflake: ask any AI, print, fold, cut along the line, open.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "snipflake": "bin/snipflake.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "snipflake.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/flake.test.mjs test/recipe.test.mjs test/tools.test.mjs"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Eight sausage dogs",
+  "line": "Nobody is sure where the queue starts.",
+  "folds": 4,
+  "scene": "village",
+  "paper": "#fff8ea",
+  "body": {"size": 6, "edge": "round"},
+  "lace": "diamonds",
+  "figures": [
+    { "name": "dachshund", "as": "paper", "on": "between", "from": 5.3, "to": 8.9, "parts": [
+      {"shape": "blob", "points": [[-3.5, 2.45], [-3, 2.85], [-2.3, 3.1], [-1.9, 3.6], [-1.3, 3.55], [-0.95, 3], [-0.7, 2.6], [0.4, 2.5], [1.8, 2.6], [2.4, 2.35], [2.45, 1.7], [2, 1.35], [0.4, 1.35], [-1.2, 1.25], [-1.6, 1.7], [-1.75, 2.2], [-2.5, 2.3], [-3.3, 2.15]]},
+      {"shape": "box", "size": [0.6, 1.8], "at": [-1.25, 0.9]},
+      {"shape": "box", "size": [0.6, 1.8], "at": [2.1, 0.9]},
+      {"shape": "blob", "points": [[-1.7, 3.5], [-1.1, 3.6], [-0.5, 3.2], [-0.35, 2.85], [-0.8, 2.8], [-1.3, 3]]},
+      {"shape": "line", "points": [[2.2, 2.2], [2.75, 2.7], [2.85, 3.35]], "thick": 0.36},
+      {"shape": "oval", "size": [0.34, 0.34], "at": [-1.95, 2.95], "flip": true}
+    ] },
+    { "name": "bone", "as": "hole", "on": "main", "from": 2.7, "to": 5.4, "parts": [
+      {"shape": "box", "size": [1, 4], "at": [0, 0]},
+      {"shape": "oval", "size": [1.5, 1.5], "at": [-0.6, 2]},
+      {"shape": "oval", "size": [1.5, 1.5], "at": [0.6, 2]},
+      {"shape": "oval", "size": [1.5, 1.5], "at": [-0.6, -2]},
+      {"shape": "oval", "size": [1.5, 1.5], "at": [0.6, -2]}
+    ] },
+    { "name": "paw", "as": "hole", "on": "side", "from": 2.6, "to": 5.3, "parts": [
+      {"shape": "heart", "size": [3.6, 3], "at": [0, 0], "turn": 180},
+      {"shape": "oval", "size": [1.1, 1.5], "at": [-0.8, 2.6]},
+      {"shape": "oval", "size": [1.1, 1.5], "at": [0.8, 2.6]},
+      {"shape": "oval", "size": [1.1, 1.5], "at": [-2.4, 1.6], "turn": -20},
+      {"shape": "oval", "size": [1.1, 1.5], "at": [2.4, 1.6], "turn": 20}
+    ] }
+  ]
+}
