@@ -19,7 +19,7 @@ function toast(message) { $("toast").textContent = message; $("toast").classList
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), mine = shelfOf("snipflake");
 function trouble(title, list, { fixable = true } = {}) {
   $("fix").textContent = failed && !/\{\s*["\u201c\u201d]/.test(failed) ? "Copy my request again" : "Copy a fix request for my AI";
-  if (/^That isn/.test(title)) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."];
+  if (/^That isn/.test(title)) list = ["This looks like ordinary chat. If your AI asked you something, answer it there first. Then copy its whole answer and paste it here. If it only chatted, send my request again."];
   problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
 }
@@ -209,7 +209,7 @@ function chips() {
   const snow = chip("snow", blank, "🌨️", "snow"); snow.title = "Let it snow"; snow.setAttribute("aria-label", "Let it snow"); snow.onclick = () => (act === "snow" ? thaw() : freeze());
   $("shelf").replaceChildren(chip("blank", blank, FACES.blank, "cut"), snow, ...own.map((r, i) => chip(`mine${i}`, r, "❄️", r.name === EXAMPLES.blank.name ? "mine" : r.name)), ...Object.entries(rest).map(([k, r]) => chip(k, r, FACES[k])));
 }
-$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); chips(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); chips(); travel.clean(!!current?.snips?.length); toast("Forgotten. Nothing of yours is kept here now."); };
 chips();
 const given = $("flake-recipe"); // set when an AI agent saved this page with a snowflake inside
 if (!(await fromLink())) { const [k, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true }))) open(r, { from: k }); if (location.hash.startsWith("#flake=")) brokenLink(); }
