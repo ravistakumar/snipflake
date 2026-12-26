@@ -15,8 +15,8 @@ Eight sausage dogs. Six cats, one of them guilty. Grandma, who has finally found
 ## Make one
 
 1. [Open snipflake](https://ravistakumar.github.io/snipflake/).
-2. Say what should be in it and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. Press **Snip it**, then **Unfold**.
+2. Say what should be in it and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back and press **Paste the answer**. Press **Snip it**, then **Unfold**.
 4. Press **Print it**, cut out the circle, fold along the numbered lines, and cut away the gray parts.
 
 You can also cut on the screen: draw across the folded paper with your finger or mouse. Your own snips are printed too. The scissors button starts with a blank sheet.

@@ -7,6 +7,7 @@ import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { Paper } from "./view.js";
 import { backdrop, glowOf, rays } from "./scene.js";
 import { chime, flutter, glass, isMuted, mute, rustle, shimmer, snip, tape, waltz, wake } from "./sound.js";
+import { copyNow, send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), brush = canvas.getContext("2d"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, FONT = '"Avenir Next", "Nunito Sans", "Segoe UI", system-ui, sans-serif';
@@ -14,21 +15,17 @@ const paper = new Paper();
 let current = null, made = null, problems = [], failed = null, link = "", film = null, act = "ready", shine = 0, time = 0, box = [0, 0, 100, 100], tick0 = 0, nextSnip = 0, step = 0, aim = [0, 0], key = null;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
-async function copy(value, done) {
-  try { await navigator.clipboard.writeText(value); } catch {
-    const t = document.createElement("textarea"); t.value = value; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove();
-    if (!ok) { toast("Your browser didn't allow copying."); return; }
-  }
-  toast(done);
-}
+const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), mine = shelfOf("snipflake");
 function trouble(title, list, { fixable = true } = {}) {
+  $("fix").textContent = failed && !String(failed).includes("{") ? "Copy my request again" : "Copy a fix request for my AI";
+  if (/^That isn/.test(title)) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."];
   problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
 }
 
 // ready: folded, with the line to cut. snipping. folded: cut, and you can add your own snips. opening. open. closing.
 const LABEL = { ready: "Snip it", snipping: "Snipping...", folded: "Unfold", opening: "Unfolding...", closing: "Folding..." };
-function become(next) { act = next; if (act === "open") $("go").innerHTML = "Fold<span> it again</span>"; else $("go").textContent = LABEL[act]; $("go").disabled = ["snipping", "opening", "closing"].includes(act); $("undo").hidden = act !== "folded" || !current?.snips?.length; $("own").hidden = $("tell").hidden = act !== "open"; $("go").classList.toggle("quiet", act === "open"); canvas.classList.toggle("cutting", act === "folded"); if (current) $("line").textContent = act === "folded" && !film ? "Draw across the paper to cut your own bits." : current.line; }
+function become(next) { act = next; if (act === "open") $("go").innerHTML = "Fold<span> it again</span>"; else $("go").textContent = LABEL[act]; $("go").disabled = ["snipping", "opening", "closing"].includes(act); $("undo").hidden = act !== "folded" || !current?.snips?.length; document.body.dataset.act = act; $("own").hidden = !["open", "ready"].includes(act); $("tell").hidden = act !== "open"; $("go").classList.toggle("quiet", act === "open"); canvas.classList.toggle("cutting", act === "folded"); if (current) $("line").textContent = act === "folded" && !film ? "Draw across the paper to cut your own bits." : current.line; }
 $("go").onclick = () => {
   if (film || !made) return; wake();
   if (act === "ready") { become("snipping"); nextSnip = 0; } else if (act === "folded") { step = 0; become("opening"); } else if (act === "open") become("closing");
@@ -59,7 +56,7 @@ function tick(now) {
   if (film) film.tick(dt);
   else if (made) {
     const dpr = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight, w = Math.round(W * dpr), h = Math.round(H * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const wide = innerWidth > 820, left = wide ? 362 : 0, words = $("words"), top = words.offsetTop + words.offsetHeight + 16, foot = $("controls").offsetTop - 30, pad = wide ? 40 : 12; box = [(wide ? 390 : 0) + pad, top, W - pad, foot];
+    const wide = innerWidth > 820, left = wide ? 362 : 0, words = $("words"), top = words.offsetTop + words.offsetHeight + 16, foot = $("controls").offsetTop - 54, pad = wide ? 40 : 12; box = [(wide ? 390 : 0) + pad, top, W - pad, foot];
     advance(dt, box); brush.setTransform(dpr, 0, 0, dpr, 0, 0); paint(brush, W, H, left, box, dpr);
     if (act === "folded" && current.snips) { const r = Math.min(wide ? 84 : 46, (W - left) / 7, H / 7.5), cx = W - r - (wide ? 46 : 14), cy = wide ? foot - r - 10 : foot - r; paper.mini(brush, cx, cy, r); if (H > 540) { brush.fillStyle = "#fff8e6"; brush.font = `700 ${wide ? 15 : 13}px ${FONT}`; brush.textAlign = "center"; brush.fillText(wide ? "It opens to this" : "Opens to this", cx, cy - r - (wide ? 14 : 9)); } }
   }
@@ -102,7 +99,7 @@ function open(input, { from = null, shared = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
-    trouble("Your AI slipped up. Copy the request and paste it into the same chat.", e instanceof RecipeError ? e.problems : ["snipflake couldn't read this. Ask your AI for a simpler snowflake."], { fixable: !shared }); return false;
+    trouble(typeof input === "string" && !input.includes("{") ? "That isn't a snowflake yet" : "Your AI slipped up. Copy the request and paste it into the same chat.", e instanceof RecipeError ? e.problems : ["snipflake couldn't read this. Ask your AI for a simpler snowflake."], { fixable: !shared }); return false;
   }
   failed = null; key = from; current = recipe; made = compile(recipe); paper.stroke = null; paper.load(recipe, made); shine = 0; paper.angle = -0.6; rustle(0); $("title").textContent = recipe.name; document.title = `${recipe.name}, a snipflake`; document.body.style.setProperty("--back", SCENES[recipe.scene].sky);
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); if (!paper.way.length) { paper.cut = paper.long; become("folded"); } else become("ready"); tell(); makeLink(); return true;
@@ -110,12 +107,13 @@ function open(input, { from = null, shared = false } = {}) {
 
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Grandpa's tractor and his very fat hen", change: "Add a duck, and make it for Emma's 7th birthday" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
-$("copy").onclick = () => copy(mode() === "change" && current ? changePrompt($("wish").value, plain(current)) : chatPrompt($("wish").value), "Copied. Now paste it into your AI.");
-$("fix").onclick = () => copy(fixPrompt(problems, failed ?? plain(current)), "Copied. Paste it into the same chat.");
+const travel = chatTrip({ shelf: mine, say: toast, request: () => mode() === "change" && current ? changePrompt($("wish").value, plain(current)) : chatPrompt($("wish").value), answer: (t) => { $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+$("fix").onclick = () => travel.leave(failed && !failed.includes("{") ? chatPrompt($("wish").value) : fixPrompt(problems, failed ?? plain(current)));
 let typing;
 function readAnswer() {
   if (film) return; if (!$("answer").value.trim()) { failed = null; trouble("", []); return; }
-  if (open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (!problems.length) toast("It is folded and ready. Snip it."); }
+  if (travel.own($("answer").value)) return;
+  if (open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); travel.home(!problems.length); if (!problems.length) { mine.keep(plain(current)); key = "mine0"; chips(); if (act === "ready") setTimeout(() => { if (act === "ready" && !film) $("go").onclick(); }, calm ? 0 : 900); } }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
 $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
@@ -163,8 +161,7 @@ async function unpack(s) {
 }
 // The link is made as soon as a snowflake opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; link = ""; if (online) pack(plain(r)).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#flake=${z}`; }, () => {}); }
-if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) copy(link, "Link copied. It opens folded, so don't spoil it."); else if (current) copy(JSON.stringify(plain(current)), "Copied. Your friend can paste it into step 2."); };
+$("share").onclick = () => { if (current) send({ title: `${current.name}, a paper snowflake`, url: link, text: JSON.stringify(plain(current)), say: toast, copied: link ? "Link copied. It opens folded, so don't spoil it." : "Copied. Your friend can paste it into step 2." }); };
 $("tell").onclick = () => $("share").onclick();
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new snowflake."], { fixable: false });
 async function fromLink() {
@@ -174,10 +171,17 @@ async function fromLink() {
 addEventListener("hashchange", () => { if (!film) fromLink(); });
 
 const FACES = { dogs: "🐶", cats: "🐈", spooky: "🎃", cake: "🧁", goal: "⚽", gran: "👵", blank: "✂️" };
-for (const [k, r] of Object.entries(EXAMPLES)) {
-  const b = document.createElement("button"); b.dataset.key = k; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[k]; if (k === "blank") b.append(Object.assign(document.createElement("small"), { textContent: "blank" }));
-  b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { from: k }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; $("shelf").append(b);
+function chip(k, r, face, small) {
+  const b = document.createElement("button"); b.dataset.key = k; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = face; if (small) b.append(Object.assign(document.createElement("small"), { textContent: small }));
+  b.setAttribute("aria-current", String(k === key)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { from: k }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; return b;
 }
+// Cut one yourself comes first, then your own snowflakes, then the examples.
+function chips() {
+  const own = mine.list().filter((r) => { try { parseRecipe(r); return true; } catch { return false; } }), { blank, ...rest } = EXAMPLES; $("forget").hidden = !own.length && !mine.wish;
+  $("shelf").replaceChildren(chip("blank", blank, FACES.blank, "you cut"), ...own.map((r, i) => chip(`mine${i}`, r, "❄️", r.name)), ...Object.entries(rest).map(([k, r]) => chip(k, r, FACES[k])));
+}
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); chips(); toast("Forgotten. Nothing of yours is kept here now."); };
+chips();
 const given = $("flake-recipe"); // set when an AI agent saved this page with a snowflake inside
 if (!(await fromLink())) { const [k, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true }))) open(r, { from: k }); if (location.hash.startsWith("#flake=")) brokenLink(); }
 requestAnimationFrame(tick);

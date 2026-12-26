@@ -26,7 +26,11 @@ textarea::placeholder { color: #6b5c1c; } #answer { font: 13px/1.4 ui-monospace,
 button { font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; border: 2px solid var(--ink); background: none; border-radius: 4px; padding: 9px 14px; min-height: 46px; }
 button:hover:not(:disabled) { background: #ffffff55; } button:disabled { opacity: .5; cursor: default; }
 .main { background: var(--ink); color: var(--sun); } .main:hover:not(:disabled) { background: #2d4a40; }
-#copy, #print { width: 100%; margin-top: 8px; }
+#print, #paste { width: 100%; margin-top: 8px; } #paste { margin: 0 0 8px; }
+.ask { font-size: 14.5px; font-weight: 600; margin: 9px 0 8px; } .chats { display: flex; gap: 6px; } .chats a { flex: 1; display: grid; place-items: center; min-height: 50px; border-radius: 4px; background: var(--ink); color: var(--sun); font-weight: 800; text-decoration: none; } .chats a:hover { background: #2d4a40; }
+.plain { border: 0; padding: 6px 0; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+#welcome { position: fixed; z-index: 4; left: calc(50% + 195px); bottom: 164px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #fff8e6; padding: 10px 10px 10px 18px; border-radius: 4px; box-shadow: 0 8px 30px #0007; } #welcome p { font-size: 15px; line-height: 1.3; } #welcome button { flex: none; border: 0; background: var(--ink); color: var(--sun); min-height: 50px; white-space: nowrap; } #welcome #later { background: none; color: var(--ink); width: 44px; padding: 0; }
+.away #toast { bottom: 250px; }
 .hint { font-size: 14px; margin-top: 9px; } .hint a { color: inherit; font-weight: 700; } #facts { font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
 .row { display: flex; gap: 8px; margin-top: 8px; } .row button { flex: 1; padding: 9px 6px; white-space: nowrap; font-size: 15px; }
 .switch { display: flex; border-radius: 4px; margin-bottom: 8px; background: var(--tint); } .switch label { flex: 1; text-align: center; cursor: pointer; } .switch input { position: absolute; opacity: 0; }
@@ -36,26 +40,35 @@ button:hover:not(:disabled) { background: #ffffff55; } button:disabled { opacity
 #controls { position: fixed; left: 390px; right: 0; bottom: 90px; display: flex; gap: 10px; justify-content: center; align-items: center; pointer-events: none; } #controls button { pointer-events: auto; }
 #go { font-size: 21px; font-weight: 800; padding: 12px 34px; min-height: 58px; min-width: 190px; white-space: nowrap; background: var(--sun); border: 0; box-shadow: 0 5px 0 #16241f; transition: transform .08s, box-shadow .08s; } #go:hover:not(:disabled) { background: #ffdc6b; } #go:active { transform: translateY(4px); box-shadow: 0 1px 0 #16241f; } #go:disabled { opacity: 1; background: #fff3c4; }
 #own, #tell, #go.quiet { white-space: nowrap; flex: none; } #own { font-size: 21px; font-weight: 800; padding: 12px 26px; min-height: 58px; background: var(--sun); border: 0; box-shadow: 0 5px 0 #16241f; } #own:hover { background: #ffdc6b !important; } #tell { background: #fff8e6; font-size: 17px; border: 0; min-height: 58px; padding: 12px 20px; } #tell:hover { background: #fff !important; } #go.quiet { background: #fff8e6; font-size: 17px; padding: 12px 20px; min-width: 0; box-shadow: none; } #go.quiet:hover { background: #fff !important; }
-#shelf small { display: block; font-size: 11px; font-weight: 700; color: #fff8e6; margin-top: 3px; } #shelf [aria-current=true] small { color: var(--ink); } #shelf button:last-child { font-size: 22px; }
+[data-act=ready] #own { order: 1; background: #fff8e6; font-size: 17px; padding: 12px 18px; box-shadow: none; } [data-act=ready] #sound { order: 2; }
+#shelf small { display: block; font-size: 11px; font-weight: 700; color: #fff8e6; margin-top: 3px; } #shelf [aria-current=true] small { color: var(--ink); } #shelf button:has(small) { font-size: 22px; }
 #sound { flex: none; width: 58px; height: 58px; padding: 14px; border: 0; background: var(--ink); color: #fff; } #sound:hover { background: #2d4a40 !important; } #sound svg { display: block; width: 100%; } #undo { background: #fff8e6; border: 0; min-height: 58px; } #undo:hover { background: #fff !important; }
 #shelf { position: fixed; left: 390px; right: 0; bottom: 18px; display: flex; gap: 8px; justify-content: center; pointer-events: none; } #shelf button { pointer-events: auto; width: 54px; height: 54px; padding: 0; font-size: 28px; line-height: 1; border: 0; background: #16241fd9; } #shelf button:hover { background: #3f5c51; } #shelf button[aria-current=true] { background: #fff8e6; }
 .filming #words, .filming #shelf, .filming #controls { visibility: hidden; } #paper { display: none; }
 #toast { position: fixed; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 4px; font-weight: 700; transition: transform .25s, opacity .25s; max-width: calc(100vw - 32px); width: max-content; z-index: 5; left: calc(50% + 195px); bottom: 164px; text-align: center; } #toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 820px) {
   body { overflow: auto; height: auto; } #stage { position: absolute; height: var(--tall); } #words { position: absolute; left: 0; top: 14px; padding: 0 14px; } #what { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; } #what b { font-weight: 800; margin-right: 3px; color: var(--sun); } #title { font-size: 26px; } #line { font-size: 15px; margin-top: 3px; }
-  #controls { position: absolute; left: 0; bottom: auto; top: calc(var(--tall) - 138px); gap: 8px; } #controls { padding: 0 12px; } #undo { font-size: 15px; padding: 9px 10px; } #go.quiet span { display: none; } #tell, #go.quiet { font-size: 15px; padding: 9px 11px; } #own { font-size: 16px; padding: 9px 11px; } #own:not([hidden]) ~ #sound { width: 50px; padding: 11px; } #undo:not([hidden]) ~ #go { min-width: 0; flex: 0 1 170px; padding: 12px 10px; } #shelf { position: absolute; left: 0; bottom: auto; top: calc(var(--tall) - 66px); gap: 5px; } #shelf button { width: 48px; height: 50px; font-size: 26px; }
+  #controls { position: absolute; left: 0; bottom: auto; top: calc(var(--tall) - 138px); gap: 8px; } #controls { padding: 0 12px; } #undo { font-size: 15px; padding: 9px 10px; } #go.quiet span { display: none; } #tell, #go.quiet { font-size: 15px; padding: 9px 11px; } #own { font-size: 16px; padding: 9px 11px; } #own:not([hidden]) ~ #sound { width: 50px; padding: 11px; } [data-act=ready] #own { font-size: 15px; padding: 9px 12px; } [data-act=ready] #go { min-width: 0; padding: 12px 24px; } #undo:not([hidden]) ~ #go { min-width: 0; flex: 0 1 170px; padding: 12px 10px; } #shelf { position: absolute; left: 0; bottom: auto; top: calc(var(--tall) - 66px); gap: 5px; } #shelf button { width: 48px; height: 50px; font-size: 26px; }
   #panel { position: relative; width: 100%; margin-top: calc(var(--tall) - 1px); padding: 40px 18px 48px; overflow: visible; -webkit-mask: none; mask: none; padding-top: 16px; } header { display: flex; flex-direction: column-reverse; gap: 16px; } header p { margin: 0; font-size: 18px; font-weight: 700; }
-  textarea, #answer { font-size: 16px; } #toast { left: 50%; bottom: 20px; }
+  textarea, #answer { font-size: 16px; } #toast { left: 50%; bottom: 20px; } #welcome { left: 10px; right: 10px; bottom: 10px; transform: none; } #welcome p { flex: 1; } .away #toast { bottom: 96px; }
+  #shelf { justify-content: safe center; overflow-x: auto; scrollbar-width: none; padding: 0 12px; pointer-events: auto; } #shelf button { flex: none; }
 }
 /* a phone lying on its side */
 @media (min-width: 821px) and (max-height: 540px) { #words { top: 10px; } #title { font-size: 22px; } #line { display: none; } #controls { bottom: 50px; } #go { font-size: 17px; min-height: 42px; padding: 8px 26px; } #sound { width: 42px; height: 42px; min-height: 42px; padding: 9px; } #undo, #own, #tell, #go.quiet { min-height: 42px; font-size: 15px; padding: 6px 14px; } #go.quiet span { display: none; } #shelf { bottom: 6px; } #shelf button { width: 38px; height: 38px; min-height: 38px; font-size: 20px; } }
-@media (max-width: 350px) { #what { font-size: 12px; } #shelf { gap: 3px; } #shelf button { width: 41px; height: 46px; font-size: 23px; } #go { padding: 12px 18px; min-width: 130px; font-size: 18px; } #sound { width: 50px; height: 58px; } #controls { gap: 6px; } #own { font-size: 14px; padding: 9px 7px; } #tell, #go.quiet { font-size: 14px; padding: 9px 7px; } #own:not([hidden]) ~ #sound { width: 44px; padding: 9px; } #shelf button:last-child { font-size: 19px; } }
+@media (max-width: 350px) { #what { font-size: 12px; } #shelf { gap: 3px; } #shelf button { width: 41px; height: 46px; font-size: 23px; } #go { padding: 12px 18px; min-width: 130px; font-size: 18px; } #sound { width: 50px; height: 58px; } #controls { gap: 6px; } #own { font-size: 14px; padding: 9px 7px; } #tell, #go.quiet { font-size: 14px; padding: 9px 7px; } #own:not([hidden]) ~ #sound { width: 44px; padding: 9px; } #shelf button:has(small) { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { #toast, #go { transition: none; } }
 @page { margin: 0; }
 @media print {
   html, body { height: auto; background: #fff; overflow: visible; } body > :not(#paper) { display: none !important; }
   #paper { display: block; } .sheet { width: 190mm; height: 266mm; margin: 6mm auto 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; overflow: hidden; } .sheet svg { display: block; }
 }
+
+/* on a computer step 2 is always in view, so its button lights up and no bar covers the scene */
+@media (min-width: 821px) { #welcome { display: none; } .away #toast { bottom: 164px; } .away #paste { animation: here 1.6s ease-in-out infinite; } }
+@keyframes here { 50% { box-shadow: 0 0 0 4px #fff8e6, 0 0 0 7px #16241f; } }
+@media (prefers-reduced-motion: reduce) { .away #paste { animation: none; outline: 3px solid #5a1fb5; outline-offset: 3px; } }
+.landed #toast { visibility: hidden; } #shelf small { width: 100%; padding: 0 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } #trouble ul { margin-bottom: 10px; }
+.ask { text-wrap: balance; } @media (max-width: 480px) { #welcome p span { display: none; } #welcome { padding-left: 14px; gap: 6px; } #welcome #later { width: 40px; } } .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } body:has(#trouble:not([hidden])) #welcome { display: none; }
 </style>
 </head>
 <body>
@@ -75,12 +88,15 @@ button:hover:not(:disabled) { background: #ffffff55; } button:disabled { opacity
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
     </div>
     <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <button id="copy" class="main">Copy it for my AI</button>
-    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+    <p class="ask">Tap your AI. We copy your request and open the chat. Paste it there and send it.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
+    <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
   </section>
   <section>
     <h2>2. Bring back the answer</h2>
-    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <button id="paste" class="main" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
       <h3></h3>
       <button id="fix" class="main">Copy a fix request for my AI</button>
@@ -91,11 +107,13 @@ button:hover:not(:disabled) { background: #ffffff55; } button:disabled { opacity
     <h2>3. Cut a real one</h2>
     <p id="facts" aria-live="polite"></p>
     <button id="print" class="main">Print it</button>
-    <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
+    <div class="row"><button id="film">Save a video</button><button id="share">Share</button></div>
+    <button id="forget" class="plain" hidden>Forget my snowflakes on this device</button>
     <p class="hint">You need one sheet of thin paper and good scissors. They are sharp, so help small children.</p>
   </section>
 </aside>
 <div id="paper"></div>
+<div id="welcome" role="status" hidden><p><b>Got your answer?</b> <span>Copy all of it, then:</span></p><button data-paste>Paste the answer</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="toast" role="status"></div>
 <script type="module">// src/core/shapes.js
 const m2 = await (async () => {
@@ -418,11 +436,25 @@ const { SHEET, SIDES } = m5;
 const { SCENES } = m6;
 class RecipeError extends Error { constructor(problems) { super(problems.join("\n")); this.problems = problems; } }
 
+// Every whole { ... } in the text, newest first: a copied chat starts with the request, and the example in it is not the answer.
+// Small ones are left out, because an AI may quote a piece of its recipe afterwards. An object that never ends means the answer was cut off.
+function objects(text) {
+  const all = []; let start = -1, depth = 0, quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === "\\") i++; else if (c === '"') quoted = false; continue; }
+    if (depth && c === '"') quoted = true;
+    else if (c === "{") { if (depth || /^\{\s*["\u201c\u201d]/.test(text.slice(i, i + 80))) { if (!depth++) start = i; } }
+    else if (c === "}" && depth && !--depth) all.push(text.slice(start, i + 1));
+  }
+  const keys = (t) => { try { return Object.keys(JSON.parse(t)); } catch { return []; } }, most = all.reduce((a, t) => (t.length > a.length ? t : a), ""), like = keys(most);
+  return { whole: all.filter((t) => t.length > most.length * 0.3 || keys(t).filter((k) => like.includes(k)).length > 2).reverse(), cut: depth > 0 && all.length > 0 && text.length - start > 40 };
+}
 function readJson(input) {
   if (input && typeof input === "object") return input;
   const text = String(input ?? "");
   if (text.length > 200000) throw new RecipeError(["That is far too long to be a snowflake."]);
-  const tries = [text, ...[...text.matchAll(/```[a-z]*\s*([\s\S]*?)```/gi)].map((m) => m[1]), text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)];
+  const { whole, cut } = objects(text), tries = [text, ...(cut ? [] : [...whole, ...[...text.matchAll(/```[a-z]*\s*([\s\S]*?)```/gi)].map((m) => m[1]).reverse(), text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)])];
   for (const t of tries) for (const fix of [(x) => x, (x) => x.replace(/[\u201c\u201d]/g, '"').replace(/,(\s*[}\]])/g, "$1")]) {
     try { const v = JSON.parse(fix(t.trim())); if (v && typeof v === "object") return v; } catch { /* try the next one */ }
   }
@@ -809,8 +841,83 @@ function pluck(f, wait, loud) { const t = ctx.currentTime + wait, o = ctx.create
 
 return { isMuted, mute, wake, tape, snip, flutter, rustle, glass, chime, shimmer, waltz };
 })();
-// src/web/examples.js
+// src/web/trip.js
 const m13 = await (async () => {
+// The trip to a chatbot and back: one tap out, one tap home, and nothing lost on the way.
+// Everything is kept in this browser only. Private windows and blocked storage just forget.
+const $ = (id) => document.getElementById(id);
+const bare = (t) => String(t).replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, "");
+const flat = (t) => String(t).replace(/\s+/g, " ").trim();
+function shelfOf(app) {
+  const name = `${app}:mine`, get = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* the visitor's browser keeps nothing */ } };
+  const list = () => { const l = get(name, []); return Array.isArray(l) ? l.filter((r) => r && typeof r === "object") : []; };
+  return {
+    list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
+    clear() { for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
+    get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
+    // How the last request starts, how long it is and how the example in it ends, so that it is never mistaken for the answer, even after a refresh.
+    set sent(t) { const b = bare(t); set(`${app}:sent`, { start: flat(t).slice(0, 60), size: flat(t).length, end: b.slice(0, b.lastIndexOf("}") + 1).slice(-80) }); },
+    // The request alone, or a copy of a chat in which no recipe comes after the request.
+    isSent(t) {
+      const s = get(`${app}:sent`, null), f = flat(t), b = bare(t); if (!s || typeof s.start !== "string" || typeof s.end !== "string" || !s.start || !f.includes(s.start)) return false; if (f.length < s.size + 40) return true;
+      const at = b.lastIndexOf(s.end); return !!s.end && at >= 0 && at === b.indexOf(s.end) && !b.slice(at + s.end.length).includes('{"');
+    },
+    // A trip is forgotten after an hour, so an old one never greets a new visit.
+    get away() { return Date.now() - Number(get(`${app}:away`, 0)) < 36e5; }, set away(on) { set(`${app}:away`, on ? Date.now() : null); },
+  };
+}
+
+// Copies during the tap itself. A new tab opens at once after it, and by then it would be too late.
+function copyNow(text) {
+  const t = document.createElement("textarea"), was = document.activeElement; t.value = text; t.readOnly = true; t.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px"; document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch { /* tried below */ } t.remove(); was?.focus?.({ preventScroll: true });
+  if (ok) return Promise.resolve(true); return navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
+}
+
+function chatTrip({ shelf, request, answer, say }) {
+  let later; const canPaste = !!navigator.clipboard?.readText, bar = $("welcome");
+  const ask = document.querySelector(".ask"), usually = ask.textContent;
+  const wait = (on) => { shelf.away = on; if (!on) { ask.textContent = usually; ask.classList.remove("told"); } document.body.classList.toggle("away", on); bar.hidden = !on; $("paste").hidden = !canPaste; };
+  // While the bar is up on a phone, messages go inside it, so that nothing covers the page.
+  const line = bar.querySelector("p"), usual = line.innerHTML, tell = (message) => { if (bar.hidden || innerWidth > 820) { say(message); return; } line.textContent = message; clearTimeout(later); later = setTimeout(() => { line.innerHTML = usual; }, 6000); };
+  const tidy = () => { $("forget").hidden = !shelf.wish && !shelf.list().length; }; const list = $("trouble").querySelector(":scope > ul"); if (list) $("fix").before(list);
+  const own = (text) => shelf.isSent(text) && (tell("That's only your request. Send it to your AI, then copy what it says."), true);
+  const leave = async (text) => {
+    const ok = await copyNow(text); if (!ok) { say("Your browser didn't allow copying."); return; }
+    wait(true); shelf.sent = text; ask.textContent = "Copied! Paste it into the chat and send it."; ask.classList.add("told");
+    if (!$("trouble").hidden) { $("trouble").hidden = true; ask.scrollIntoView({ block: "center" }); }
+  };
+  document.querySelectorAll("[data-chat]").forEach((a) => a.addEventListener("click", () => leave(request())));
+  $("copy").onclick = () => leave(request());
+  $("wish").value = shelf.wish; $("wish").addEventListener("input", () => { shelf.wish = $("wish").value; tidy(); }); tidy();
+  const byHand = (why) => { say(why); $("answer").scrollIntoView({ block: "center" }); $("answer").focus({ preventScroll: true }); };
+  for (const b of document.querySelectorAll("[data-paste]")) b.onclick = async () => {
+    if (!canPaste) { byHand("Hold your finger in the box, then choose Paste."); return; }
+    let text; try { text = await navigator.clipboard.readText(); } catch { byHand("Paste it into this box."); return; }
+    if (!text.trim()) { tell("Nothing is copied yet. Copy your AI's answer first."); return; }
+    if (own(text)) return;
+    answer(text);
+  };
+  $("later").onclick = () => wait(false);
+  if (shelf.away) wait(true);
+  // When an answer lands, the scene speaks for itself: no message covers it.
+  return { home: (landed) => { wait(false); if (landed) { document.body.classList.add("landed"); setTimeout(() => document.body.classList.remove("landed"), 5000); } }, leave, own };
+}
+
+// True where a tap can open the phone's own share menu.
+const phone = () => !!navigator.share && matchMedia("(pointer: coarse)").matches;
+for (const b of [$("share")]) if (b && phone() && /^Copy (a|the) link$/.test(b.textContent)) b.textContent = "Share";
+
+// The phone's own share menu where there is one, and a copied link everywhere else.
+async function send({ title, url, text, copied, say }) {
+  if (url && phone()) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  say((await copyNow(url || text)) ? copied : "Your browser didn't allow copying.");
+}
+
+return { shelfOf, copyNow, chatTrip, send };
+})();
+// src/web/examples.js
+const m14 = await (async () => {
 const EXAMPLES = {"dogs": {"name":"Eight sausage dogs","line":"Nobody is sure where the queue starts.","folds":4,"scene":"village","paper":"#fff8ea","body":{"size":6,"edge":"round"},"lace":"diamonds","figures":[{"name":"dachshund","as":"paper","on":"between","from":5.3,"to":8.9,"parts":[{"shape":"blob","points":[[-3.5,2.45],[-3,2.85],[-2.3,3.1],[-1.9,3.6],[-1.3,3.55],[-0.95,3],[-0.7,2.6],[0.4,2.5],[1.8,2.6],[2.4,2.35],[2.45,1.7],[2,1.35],[0.4,1.35],[-1.2,1.25],[-1.6,1.7],[-1.75,2.2],[-2.5,2.3],[-3.3,2.15]]},{"shape":"box","size":[0.6,1.8],"at":[-1.25,0.9]},{"shape":"box","size":[0.6,1.8],"at":[2.1,0.9]},{"shape":"blob","points":[[-1.7,3.5],[-1.1,3.6],[-0.5,3.2],[-0.35,2.85],[-0.8,2.8],[-1.3,3]]},{"shape":"line","points":[[2.2,2.2],[2.75,2.7],[2.85,3.35]],"thick":0.36},{"shape":"oval","size":[0.34,0.34],"at":[-1.95,2.95],"flip":true}]},{"name":"bone","as":"hole","on":"main","from":2.7,"to":5.4,"parts":[{"shape":"box","size":[1,4],"at":[0,0]},{"shape":"oval","size":[1.5,1.5],"at":[-0.6,2]},{"shape":"oval","size":[1.5,1.5],"at":[0.6,2]},{"shape":"oval","size":[1.5,1.5],"at":[-0.6,-2]},{"shape":"oval","size":[1.5,1.5],"at":[0.6,-2]}]},{"name":"paw","as":"hole","on":"side","from":2.6,"to":5.3,"parts":[{"shape":"heart","size":[3.6,3],"at":[0,0],"turn":180},{"shape":"oval","size":[1.1,1.5],"at":[-0.8,2.6]},{"shape":"oval","size":[1.1,1.5],"at":[0.8,2.6]},{"shape":"oval","size":[1.1,1.5],"at":[-2.4,1.6],"turn":-20},{"shape":"oval","size":[1.1,1.5],"at":[2.4,1.6],"turn":20}]}]},
 "cats": {"name":"The night shift","line":"Six cats. One of them did it.","folds":6,"scene":"rooftops","paper":"#fff3d6","body":{"size":5.2,"edge":"petals"},"lace":"leaves","figures":[{"name":"cat","as":"paper","on":"main","from":4.4,"to":9.3,"parts":[{"shape":"blob","points":[[0,6.4],[1.9,5.2],[2.7,2.4],[2.4,0],[-2.4,0],[-2.7,2.4],[-1.9,5.2]]},{"shape":"oval","size":[6.4,4.3],"at":[0,6.8]},{"shape":"triangle","size":[2.3,3.2],"at":[-1.7,9],"turn":-12},{"shape":"triangle","size":[2.3,3.2],"at":[1.7,9],"turn":12},{"shape":"line","points":[[2,0.7],[4,0.8],[4.9,2],[4.7,3.6],[3.9,4.2]],"thick":0.8},{"shape":"oval","size":[1.75,0.85],"at":[1.5,7.4],"turn":-24,"flip":true},{"shape":"oval","size":[1.75,0.85],"at":[-1.5,7.4],"turn":24,"flip":true},{"shape":"polygon","points":[[0,5.4],[0.95,6.3],[-0.95,6.3]],"flip":true}]},{"name":"fish","as":"hole","on":"side","from":2.3,"to":4.8,"parts":[{"shape":"oval","size":[2,3.4],"at":[0,2.6]},{"shape":"triangle","size":[2.4,1.5],"at":[0,0.5]}]},{"name":"mouse","as":"paper","on":"side","from":4.7,"to":7.6,"parts":[{"shape":"blob","points":[[0,4.4],[1,3.2],[1.6,1.4],[1.2,0],[-1.2,0],[-1.6,1.4],[-1,3.2]]},{"shape":"oval","size":[1.7,1.7],"at":[-1.25,3.9]},{"shape":"oval","size":[1.7,1.7],"at":[1.25,3.9]}]}]},
 "spooky": {"name":"Boo, neatly folded","line":"The pumpkins came as pumpkins.","folds":6,"scene":"haunted","paper":"#ffe2b0","body":{"size":4.9,"edge":"zigzag"},"lace":"stars","figures":[{"name":"pumpkin","as":"paper","on":"main","from":4.9,"to":8.1,"parts":[{"shape":"oval","size":[3.2,4.6],"at":[-1.2,2.3]},{"shape":"oval","size":[3.2,4.6],"at":[1.2,2.3]},{"shape":"oval","size":[2.6,4.8],"at":[0,2.4]},{"shape":"box","size":[0.9,1.5],"at":[0,5.2]},{"shape":"triangle","size":[1.2,1.2],"at":[-1.2,3.1],"flip":true},{"shape":"triangle","size":[1.2,1.2],"at":[1.2,3.1],"flip":true},{"shape":"polygon","points":[[-1.9,1.9],[-1.2,1.5],[-0.6,1.9],[0,1.5],[0.6,1.9],[1.2,1.5],[1.9,1.9],[1.2,0.8],[0,0.5],[-1.2,0.8]],"flip":true}]},{"name":"ghost","as":"paper","on":"side","from":4.5,"to":9.2,"parts":[{"shape":"blob","points":[[0,7.2],[1.4,6.4],[1.6,4],[1.2,0],[-1.2,0],[-1.6,4],[-1.4,6.4]]},{"shape":"line","points":[[1.1,4.6],[2.1,5],[2.5,5.9]],"thick":0.8},{"shape":"line","points":[[-1.1,4.6],[-2.1,5],[-2.5,5.9]],"thick":0.8},{"shape":"oval","size":[0.75,1.1],"at":[0.65,5.7],"flip":true},{"shape":"oval","size":[0.75,1.1],"at":[-0.65,5.7],"flip":true},{"shape":"oval","size":[1,1.3],"at":[0,4.1],"flip":true}]},{"name":"bat","as":"hole","on":"main","from":2.5,"to":4.2,"parts":[{"shape":"oval","size":[1.4,2.4],"at":[0,0]},{"shape":"triangle","size":[0.7,1],"at":[-0.4,1.4]},{"shape":"triangle","size":[0.7,1],"at":[0.4,1.4]},{"shape":"polygon","points":[[0,0.6],[1.2,1.3],[2.6,1.2],[2.3,-0.6],[1.7,-0.2],[1.2,-0.9],[0.6,-0.4],[-0.6,-0.4],[-1.2,-0.9],[-1.7,-0.2],[-2.3,-0.6],[-2.6,1.2],[-1.2,1.3]]}]}]},
@@ -831,28 +938,25 @@ const { chatPrompt, changePrompt, fixPrompt } = m9;
 const { Paper } = m10;
 const { backdrop, glowOf, rays } = m11;
 const { chime, flutter, glass, isMuted, mute, rustle, shimmer, snip, tape, waltz, wake } = m12;
-const { EXAMPLES } = m13;
+const { copyNow, send, shelfOf, chatTrip } = m13;
+const { EXAMPLES } = m14;
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), brush = canvas.getContext("2d"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, FONT = '"Avenir Next", "Nunito Sans", "Segoe UI", system-ui, sans-serif';
 const paper = new Paper();
 let current = null, made = null, problems = [], failed = null, link = "", film = null, act = "ready", shine = 0, time = 0, box = [0, 0, 100, 100], tick0 = 0, nextSnip = 0, step = 0, aim = [0, 0], key = null;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
-async function copy(value, done) {
-  try { await navigator.clipboard.writeText(value); } catch {
-    const t = document.createElement("textarea"); t.value = value; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove();
-    if (!ok) { toast("Your browser didn't allow copying."); return; }
-  }
-  toast(done);
-}
+const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), mine = shelfOf("snipflake");
 function trouble(title, list, { fixable = true } = {}) {
+  $("fix").textContent = failed && !String(failed).includes("{") ? "Copy my request again" : "Copy a fix request for my AI";
+  if (/^That isn/.test(title)) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."];
   problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
 }
 
 // ready: folded, with the line to cut. snipping. folded: cut, and you can add your own snips. opening. open. closing.
 const LABEL = { ready: "Snip it", snipping: "Snipping...", folded: "Unfold", opening: "Unfolding...", closing: "Folding..." };
-function become(next) { act = next; if (act === "open") $("go").innerHTML = "Fold<span> it again</span>"; else $("go").textContent = LABEL[act]; $("go").disabled = ["snipping", "opening", "closing"].includes(act); $("undo").hidden = act !== "folded" || !current?.snips?.length; $("own").hidden = $("tell").hidden = act !== "open"; $("go").classList.toggle("quiet", act === "open"); canvas.classList.toggle("cutting", act === "folded"); if (current) $("line").textContent = act === "folded" && !film ? "Draw across the paper to cut your own bits." : current.line; }
+function become(next) { act = next; if (act === "open") $("go").innerHTML = "Fold<span> it again</span>"; else $("go").textContent = LABEL[act]; $("go").disabled = ["snipping", "opening", "closing"].includes(act); $("undo").hidden = act !== "folded" || !current?.snips?.length; document.body.dataset.act = act; $("own").hidden = !["open", "ready"].includes(act); $("tell").hidden = act !== "open"; $("go").classList.toggle("quiet", act === "open"); canvas.classList.toggle("cutting", act === "folded"); if (current) $("line").textContent = act === "folded" && !film ? "Draw across the paper to cut your own bits." : current.line; }
 $("go").onclick = () => {
   if (film || !made) return; wake();
   if (act === "ready") { become("snipping"); nextSnip = 0; } else if (act === "folded") { step = 0; become("opening"); } else if (act === "open") become("closing");
@@ -883,7 +987,7 @@ function tick(now) {
   if (film) film.tick(dt);
   else if (made) {
     const dpr = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight, w = Math.round(W * dpr), h = Math.round(H * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const wide = innerWidth > 820, left = wide ? 362 : 0, words = $("words"), top = words.offsetTop + words.offsetHeight + 16, foot = $("controls").offsetTop - 30, pad = wide ? 40 : 12; box = [(wide ? 390 : 0) + pad, top, W - pad, foot];
+    const wide = innerWidth > 820, left = wide ? 362 : 0, words = $("words"), top = words.offsetTop + words.offsetHeight + 16, foot = $("controls").offsetTop - 54, pad = wide ? 40 : 12; box = [(wide ? 390 : 0) + pad, top, W - pad, foot];
     advance(dt, box); brush.setTransform(dpr, 0, 0, dpr, 0, 0); paint(brush, W, H, left, box, dpr);
     if (act === "folded" && current.snips) { const r = Math.min(wide ? 84 : 46, (W - left) / 7, H / 7.5), cx = W - r - (wide ? 46 : 14), cy = wide ? foot - r - 10 : foot - r; paper.mini(brush, cx, cy, r); if (H > 540) { brush.fillStyle = "#fff8e6"; brush.font = `700 ${wide ? 15 : 13}px ${FONT}`; brush.textAlign = "center"; brush.fillText(wide ? "It opens to this" : "Opens to this", cx, cy - r - (wide ? 14 : 9)); } }
   }
@@ -926,7 +1030,7 @@ function open(input, { from = null, shared = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
-    trouble("Your AI slipped up. Copy the request and paste it into the same chat.", e instanceof RecipeError ? e.problems : ["snipflake couldn't read this. Ask your AI for a simpler snowflake."], { fixable: !shared }); return false;
+    trouble(typeof input === "string" && !input.includes("{") ? "That isn't a snowflake yet" : "Your AI slipped up. Copy the request and paste it into the same chat.", e instanceof RecipeError ? e.problems : ["snipflake couldn't read this. Ask your AI for a simpler snowflake."], { fixable: !shared }); return false;
   }
   failed = null; key = from; current = recipe; made = compile(recipe); paper.stroke = null; paper.load(recipe, made); shine = 0; paper.angle = -0.6; rustle(0); $("title").textContent = recipe.name; document.title = `${recipe.name}, a snipflake`; document.body.style.setProperty("--back", SCENES[recipe.scene].sky);
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); if (!paper.way.length) { paper.cut = paper.long; become("folded"); } else become("ready"); tell(); makeLink(); return true;
@@ -934,12 +1038,13 @@ function open(input, { from = null, shared = false } = {}) {
 
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Grandpa's tractor and his very fat hen", change: "Add a duck, and make it for Emma's 7th birthday" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
-$("copy").onclick = () => copy(mode() === "change" && current ? changePrompt($("wish").value, plain(current)) : chatPrompt($("wish").value), "Copied. Now paste it into your AI.");
-$("fix").onclick = () => copy(fixPrompt(problems, failed ?? plain(current)), "Copied. Paste it into the same chat.");
+const travel = chatTrip({ shelf: mine, say: toast, request: () => mode() === "change" && current ? changePrompt($("wish").value, plain(current)) : chatPrompt($("wish").value), answer: (t) => { $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+$("fix").onclick = () => travel.leave(failed && !failed.includes("{") ? chatPrompt($("wish").value) : fixPrompt(problems, failed ?? plain(current)));
 let typing;
 function readAnswer() {
   if (film) return; if (!$("answer").value.trim()) { failed = null; trouble("", []); return; }
-  if (open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (!problems.length) toast("It is folded and ready. Snip it."); }
+  if (travel.own($("answer").value)) return;
+  if (open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); travel.home(!problems.length); if (!problems.length) { mine.keep(plain(current)); key = "mine0"; chips(); if (act === "ready") setTimeout(() => { if (act === "ready" && !film) $("go").onclick(); }, calm ? 0 : 900); } }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
 $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
@@ -987,8 +1092,7 @@ async function unpack(s) {
 }
 // The link is made as soon as a snowflake opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; link = ""; if (online) pack(plain(r)).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#flake=${z}`; }, () => {}); }
-if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) copy(link, "Link copied. It opens folded, so don't spoil it."); else if (current) copy(JSON.stringify(plain(current)), "Copied. Your friend can paste it into step 2."); };
+$("share").onclick = () => { if (current) send({ title: `${current.name}, a paper snowflake`, url: link, text: JSON.stringify(plain(current)), say: toast, copied: link ? "Link copied. It opens folded, so don't spoil it." : "Copied. Your friend can paste it into step 2." }); };
 $("tell").onclick = () => $("share").onclick();
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new snowflake."], { fixable: false });
 async function fromLink() {
@@ -998,10 +1102,17 @@ async function fromLink() {
 addEventListener("hashchange", () => { if (!film) fromLink(); });
 
 const FACES = { dogs: "🐶", cats: "🐈", spooky: "🎃", cake: "🧁", goal: "⚽", gran: "👵", blank: "✂️" };
-for (const [k, r] of Object.entries(EXAMPLES)) {
-  const b = document.createElement("button"); b.dataset.key = k; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[k]; if (k === "blank") b.append(Object.assign(document.createElement("small"), { textContent: "blank" }));
-  b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { from: k }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; $("shelf").append(b);
+function chip(k, r, face, small) {
+  const b = document.createElement("button"); b.dataset.key = k; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = face; if (small) b.append(Object.assign(document.createElement("small"), { textContent: small }));
+  b.setAttribute("aria-current", String(k === key)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { from: k }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; return b;
 }
+// Cut one yourself comes first, then your own snowflakes, then the examples.
+function chips() {
+  const own = mine.list().filter((r) => { try { parseRecipe(r); return true; } catch { return false; } }), { blank, ...rest } = EXAMPLES; $("forget").hidden = !own.length && !mine.wish;
+  $("shelf").replaceChildren(chip("blank", blank, FACES.blank, "you cut"), ...own.map((r, i) => chip(`mine${i}`, r, "❄️", r.name)), ...Object.entries(rest).map(([k, r]) => chip(k, r, FACES[k])));
+}
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); chips(); toast("Forgotten. Nothing of yours is kept here now."); };
+chips();
 const given = $("flake-recipe"); // set when an AI agent saved this page with a snowflake inside
 if (!(await fromLink())) { const [k, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true }))) open(r, { from: k }); if (location.hash.startsWith("#flake=")) brokenLink(); }
 requestAnimationFrame(tick);
