@@ -58,3 +58,6 @@ button:hover:not(:disabled) { background: #ffffff55; } button:disabled { opacity
 @media (prefers-reduced-motion: reduce) { .away #paste { animation: none; outline: 3px solid #5a1fb5; outline-offset: 3px; } }
 .landed #toast { visibility: hidden; } #shelf small { width: 100%; padding: 0 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } #trouble ul { margin-bottom: 10px; }
 .ask { text-wrap: balance; } @media (max-width: 480px) { #welcome p span { display: none; } #welcome { padding-left: 14px; gap: 6px; } #welcome #later { width: 40px; } } .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } body:has(#trouble:not([hidden])) #welcome { display: none; }
+#shelf .hop { animation: hop .8s ease-in-out 3; } #shelf .hop small { color: inherit; } @keyframes hop { 50% { background: var(--sun); color: #16241f; } }
+#shelf button { background: #16241ff2; }
+#shelf button[aria-current=true] { background: #fff8e6; } #shelf button { color: #fff8e6; }

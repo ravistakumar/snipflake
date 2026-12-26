@@ -19,7 +19,7 @@ Eight sausage dogs. Six cats, one of them guilty. Grandma, who has finally found
 3. Come back and press **Paste the answer**. Press **Snip it**, then **Unfold**.
 4. Press **Print it**, cut out the circle, fold along the numbered lines, and cut away the gray parts.
 
-You can also cut on the screen: draw across the folded paper with your finger or mouse. Your own snips are printed too. The scissors button starts with a blank sheet.
+You can also cut on the screen: draw across the folded paper with your finger or mouse. Your own snips are printed too. The scissors button starts with a blank sheet. **Let it snow** drops every flake you have made, together with the examples: swipe to blow them about, and tap one to catch it.
 
 The whole app is one file, so you can also keep it: open [`snipflake.html`](snipflake.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. snipflake itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 

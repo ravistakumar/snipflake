@@ -1,0 +1,7 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { Snow } from "../src/web/snow.js";
+const start = (arts = 3) => { const s = new Snow(5); for (let i = 0; i < arts; i++) s.add({}); s.step(0.016, 390, 540); return s; };
+test("every flake you have gets its turn in the snow", () => { const s = start(7); assert.deepEqual([...new Set(s.bits.map((b) => b.art))].sort(), [0, 1, 2, 3, 4, 5, 6]); });
+test("the snow keeps falling, stays the same amount and never leaves for good", () => { const s = start(), n = s.bits.length; for (let i = 0; i < 6000; i++) s.step(0.033, 390, 540); assert.equal(s.bits.length, n); for (const b of s.bits) { assert.ok(b.x >= -b.size - 1 && b.x <= 390 + b.size + 1); assert.ok(b.y <= 540 + b.size + 1); assert.ok(Number.isFinite(b.turn)); } });
+test("a flake can be caught where it is, and the front one wins", () => { const s = start(); s.bits.at(-1).x = s.bits[0].x = 100; s.bits.at(-1).y = s.bits[0].y = 100; assert.equal(s.at(100, 100), s.bits.at(-1)); assert.equal(s.at(-500, -500), null); });
+test("blowing moves the near ones and calms down again", () => { const s = start(), b = s.bits.at(-1); b.y = 0; s.blow(b.x, b.y, 30, 0); assert.ok(b.push > 100); for (let i = 0; i < 100; i++) s.step(0.05, 390, 540); assert.ok(b.push < 1); });
+test("no flakes, no snow", () => { const s = new Snow(); s.step(0.1, 300, 300); assert.equal(s.bits.length, 0); });
