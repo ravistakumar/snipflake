@@ -4,7 +4,9 @@
 
 **[Open snipflake](https://ravistakumar.github.io/snipflake/)** on your phone or computer. Nothing to install, no account.
 
-![Scissors snip along a dashed line on a folded slice of paper. It unfolds into a snowflake made of eight sausage dogs, nose to nose](docs/demo.gif)
+[![Someone types an idea into snipflake, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and scissors cut a folded slice of paper, and it opens into a snowflake made of cats. Then the printed sheet slides in.](docs/film.gif)](docs/film.mp4)
+
+<sub>26 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/cats.json).</sub>
 
 Your AI draws a few small silhouettes. snipflake folds them into a real paper snowflake, makes sure that it stays in one piece, and prints the cutting line in the right place. You fold, cut, open it and hold it up to the window.
 
@@ -13,15 +15,26 @@ Eight sausage dogs. Six cats, one of them guilty. Grandma, who has finally found
 ## Make one
 
 1. [Open snipflake](https://ravistakumar.github.io/snipflake/).
-2. Say what should be in it and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+2. Say what should be in it and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the answer back. Press **Snip it**, then **Unfold**.
-4. Print it, fold along the numbered lines, and cut away the gray parts.
+4. Press **Print it**, cut out the circle, fold along the numbered lines, and cut away the gray parts.
 
 You can also cut on the screen: draw across the folded paper with your finger or mouse. Your own snips are printed too. The scissors button starts with a blank sheet.
 
 The whole app is one file, so you can also keep it: open [`snipflake.html`](snipflake.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. snipflake itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The page: on the left the three steps, on the right an open paper snowflake over a village at night](docs/page.png)
+![Scissors snip along a dashed line on a folded slice of paper. It unfolds into a snowflake made of eight sausage dogs, nose to nose](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[snipflake<br/>checks that it stays in one piece]
+    C -->|good| D[Print it, cut a real one]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## You need
 
@@ -59,6 +72,9 @@ It writes the page and a preview picture, and exits with 0 when the snowflake ca
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 The AI only describes one folded slice. This is a complete snowflake:
 
 ```json
@@ -77,6 +93,8 @@ The AI only describes one folded slice. This is a complete snowflake:
 ```
 
 The full format is in the [guide the AI reads](skills/snipflake/SKILL.md), and there are six snowflakes to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
